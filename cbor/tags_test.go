@@ -572,3 +572,10 @@ func TestSkipTags(t *testing.T) {
 		})
 	}
 }
+
+func TestRatMarshalCBORRejectsNil(t *testing.T) {
+	var r cbor.Rat
+	_, err := cbor.Encode(&r)
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "nil rational")
+}
